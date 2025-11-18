@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.3.16/lib/style.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@4.9.15/lib/style.min.css">
+  <!-- 引入vue -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
+  <!-- 引入组件 -->
+  <script src="https://cdn.jsdelivr.net/npm/xe-utils@3.5.32/dist/xe-utils.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.3.16/lib/index.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vxe-table@4.9.15/lib/index.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div style="max-width: 1000px;margin: 32px auto;">
+		<vxe-grid v-bind="gridOptions">
+		  <template #rateAddress>
+			<span>标题显示原生 title ___________________________</span>
+		  </template>
+		</vxe-grid>
+	
+      <vxe-table :data="tableData">
+        <vxe-column type="seq" title="Seq" width="60"></vxe-column>
+        <vxe-column field="name" title="Name"></vxe-column>
+        <vxe-column field="role" title="Role"></vxe-column>
+        <vxe-colgroup title="Group1">
+          <vxe-column field="sex" title="Sex"></vxe-column>
+          <vxe-column field="address" title="Address" width="60"  :showOverflow="tooltip"></vxe-column>
+        </vxe-colgroup>
+      </vxe-table>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var App = {
+	  
+		  
+        data() {
+		 const gridOptions = {
+		  size: 'mini',
+		  showFooter: true,
+		  rowConfig: {
+			isHover: true
+		  },
+		  showOverflow:true,
+		  columns: [
+			{ type: 'seq', width: 70 },
+			{ field: 'name', title: '名称', showOverflow: 'ellipsis' },
+			{ field: 'role', title: '角色'},
+			{ field: 'date', title: '标题溢出，显示为 tooltip xxxxxxxxxx', showHeaderOverflow: true, showOverflow: 'title', showFooterOverflow: true },
+			{ field: 'rate', title: 'Rate', showHeaderOverflow: 'title', slots: { header: 'rateAddress' } },
+			{ field: 'address', title: '不换行不换行不换行不换行不换行不换行不换行不换行不换行', width: 160 }
+		  ],
+		  data: [
+			{ name: 'Test1', role: '前端', date: '内容显示原生 title', rate: 5, address: 'address1' },
+			{ name: '内容超出隐藏，不显示提示信息xxxxxxxxxxxxxxxxxxx', role: '后端', date: '2020-02-22', rate: 2, address: 'address2\ntooltip文本换行\n换行xx' },
+			{ name: 'Test3', role: '内容超出一行显示为 tooltip xxxxxxxxxxxxxx', date: '2020-01-01', rate: 0, address: 'address3\ntooltip文本换行\n换行xx' },
+			{ name: 'Test4', role: '设计师', date: '2020-02-23', rate: 1, address: 'address4' },
+			{ name: 'Test5', role: '前端', date: '2020-01-20', rate: 3, address: 'address5\ntooltip文本换行\n换行xx' }
+		  ]
+		  }
+		  
+          return {
+		    gridOptions,
+		  
+            tableData: [
+              { id: 10001, name: 'Test1', role: 'Develop', sex: 'Man', address: 'Shenzhen ccvvvvvvvvvvvvvvvvvvcccccccccccccccc' },
+              { id: 10002, name: 'Test2', role: 'Test', sex: 'Man', address: 'Guangzhou' },
+              { id: 10003, name: 'Test3', role: 'PM', sex: 'Man', address: 'Shanghai' }
+            ]
+          }
+        }
+      }
+      Vue.createApp(App).use(VxeUI).use(VXETable).mount('#app')
+    })()
+  </script>
+</body>
+</html>

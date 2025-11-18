@@ -1,0 +1,95 @@
+<!-- 引入 Vue -->
+<script src="https://unpkg.com/vue"></script>
+<!-- 引入 Element Plus -->
+<script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+<link href="https://unpkg.com/element-plus/dist/index.css" rel="stylesheet">
+<!-- 引入 form-create -->
+<script src="https://unpkg.com/@form-create/element-ui@^3/dist/form-create.min.js"></script>
+
+<!--fcEditor 需要再引入这个-->
+<script src="https://cdn.jsdelivr.net/npm/@form-create/component-wangeditor@^3/dist/index.js"></script>
+
+
+<div id="app">
+    <form-create :rule="rule" :option="options" v-model="formData" v-model:api="fApi"></form-create>
+
+</div>
+
+<script >
+
+    const { createApp, ref } = Vue
+	
+	const app = createApp({
+		setup() {
+		  const message = ref('Hello vue!')
+		  // 导入 form-create
+    //import formCreate from "@form-create/element-ui";
+    //import {ref} from "vue";
+    // 获取 formCreate 组件, 小于3.2版本时需要手动获取组件
+    // const FormCreate = formCreate.$form();
+    const fApi = ref({});
+	window.fApi = fApi
+    const formData = ref({});
+    const options = ref({
+        // 表单提交事件
+        onSubmit: function (formData) {
+            alert(JSON.stringify(formData))
+        }
+    });
+    const rule = ref([
+		{
+            type:'fcEditor',
+            field:'htmlContent',
+            title:'富文本',
+            //value:'<font color="red">xx</font>',
+        },
+        {
+            type:'input',
+            field:'goods_name',
+            title:'商品名称',
+            value:'form-create',
+			ignore: false,
+			//hidden: false,
+			//display: false,
+        },
+		{
+            type:'switch',
+            field:'ignore',
+            title:"xx",
+            value:false,
+			ignore: true,
+			//hidden: true,
+        },
+        {
+            type:'checkbox',
+            field:'label',
+            title:'标签',
+            value:[0,1,2,3],
+            options: [
+                {label:'好用',value:0},
+                {label:'快速',value:1},
+                {label:'高效',value:2},
+                {label:'全能',value:3},
+            ]
+        },
+    ]);
+	
+		  return {
+			message,rule,options,fApi,formData
+		  }
+		}
+	  });
+	
+	//挂载FcEditor 富文本编辑器
+	formCreate.component('fcEditor',window.FcEditor.default)
+	
+	app.use(ElementPlus); // 使用 Element Plus 组件库
+    app.use(formCreate); // 使用 form-create 组件
+    app.mount('#app');
+  
+  setTimeout(()=>{
+	console.log('fApi',fApi.value)
+     fApi.value.hidden(true, ['ignore']);
+  },2000)
+  
+</script>

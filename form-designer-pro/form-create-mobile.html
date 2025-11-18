@@ -1,0 +1,193 @@
+<!-- 引入 Vue 3 -->
+<script src="https://unpkg.com/vue"></script>
+
+<!-- 引入 Element Plus 样式 -->
+<link href="https://unpkg.com/element-plus/dist/index.css" rel="stylesheet" />
+<!-- 引入 Element Plus -->
+<script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+
+<!-- 引入 form-create 和 designer -->
+<!--<script src="https://unpkg.com/@form-create/element-ui@next/dist/form-create.min.js"></script>-->
+<!--<script src="https://unpkg.com/@form-create/designer@next/dist/index.umd.js"></script>
+<script src="https://unpkg.com/@form-create/designer@3.2.8/dist/index.umd.js"></script>-->
+<!--<script src="./dist_pc_index.umd.js"></script>-->
+<!--<script src="D:\test\testgit\form-create-designer-pro\dist\pc\index.umd.js"></script>-->
+
+<!-- 引入 Vant 的样式文件 -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/vant@4/lib/index.css"/>
+<!-- 引入 Vant 的 JS 文件 -->
+<script src="https://fastly.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
+
+
+<!--pc端渲染器-->
+<!--<script src=".\dist\render\element-plus\form-create.umd.js"></script>-->
+<!--mobile端渲染器-->
+<script src=".\dist\render\vant\form-create.umd.js"></script>
+
+
+<!-- 旧版 fcEditor 需要再引入这个-->
+<script src="https://cdn.jsdelivr.net/npm/@form-create/component-wangeditor@^3/dist/index.js"></script>
+
+
+<div id="app">
+	<!--
+	<h1>formCreate</h1>
+	<form-create :rule="rule" :option="options" v-model="formData" v-model:api="fApi"></form-create>
+	-->
+	<h1>formCreateMobile</h1>
+	<form-create-mobile driver="elm" :rule="rule" :option="options" v-model="formData" v-model:api="fApi"></form-create-mobile>
+	
+</div>
+<script>
+
+    const { createApp, ref } = Vue
+	
+	const app = createApp({
+		setup() {
+		  const message = ref('Hello vue!')
+		  // 导入 form-create
+    //import formCreate from "@form-create/element-ui";
+    //import {ref} from "vue";
+    // 获取 formCreate 组件, 小于3.2版本时需要手动获取组件
+    // const FormCreate = formCreate.$form();
+    const fApi = ref({});
+	window.fApi = fApi
+    const formData = ref({});
+    const options = ref({
+        // 表单提交事件
+        onSubmit: function (formData) {
+            alert(JSON.stringify(formData))
+        }
+    });
+    const rule = ref([
+	   {
+            type:'autoNumber',
+            field:'code',
+            title:'编码',
+            value:'001',			
+        },
+		{
+            type:'uploadEx',
+            field:'files',
+            title:'附件',
+            
+        },
+		{
+            type:'fcEditorEx',
+            field:'htmlContent1',
+            title:'新富文本',
+			value:'<h1">你好啊</h1>',
+            //value:'<font color="red">xx</font>',
+			
+        },
+		{
+            type:'fcEditorEx',
+            field:'htmlContent2',
+            title:'新富文本',
+			value:'<h1">你好啊</h1>',
+            //value:'<font color="red">xx</font>',
+			
+        },
+		{
+            type:'fcEditor',
+            field:'htmlContentOld',
+            title:'旧富文本',
+            value:'<h1">你好啊</h1>',
+        },
+        {
+            type:'input',
+            field:'goods_name',
+            title:'商品名称',
+            value:'xxxx',
+			ignore: false,
+			//hidden: false,
+			//display: false,
+        },
+		{
+            type:'switch',
+            field:'enable',
+            title:"启用(switch)",
+            value: false,
+			//props:{
+			//	activeValue: true,
+			//	inactiveValue: false,
+			//}
+			
+			//ignore: true,
+			//hidden: true,
+        },
+		//这样 vant 显示不出来
+		{
+            type:'checkbox',
+            field:'label',
+            title:'标签(checkbox)',
+            value:[0,1,2,3],			
+            options: [
+				{label:'好用',value:0},
+				{label:'快速',value:1},
+				{label:'高效',value:2},
+				{label:'全能',value:3},
+			]
+        },
+		//options写在props里,label改成text才行
+        /*{
+            type:'checkbox',
+            field:'label',
+            title:'标签(checkbox)',
+            value:[0,1,2,3],			
+            props: {
+				options: [
+					{text:'好用',value:0},
+					{text:'快速',value:1},
+					{text:'高效',value:2},
+					{text:'全能',value:3},
+				]
+			},
+        },*/
+		{
+            type:'radio',
+            field:'type',
+            title:'类型(radio)',
+            value: 1,
+			options: [
+				{label:'好用',value:0},
+				{label:'快速',value:1},
+				{label:'高效',value:2},
+				{label:'全能',value:3},
+			]
+        },
+		{
+            type:'select',
+            field:'type',
+            title:'选择器(select)',
+            value: 1,
+			options: [
+				{label:'好用',value:0},
+				{label:'快速',value:1},
+				{label:'高效',value:2},
+				{label:'全能',value:3},
+			]
+			
+        },
+    ]);
+	
+		  return {
+			message,rule,options,fApi,formData
+		  }
+		}
+	  });
+	
+	//挂载FcEditor 富文本编辑器
+	formCreateMobile.component('fcEditor',window.FcEditor.default)
+	
+	app.use(vant); // 使用 Element Plus 组件库
+    //app.use(formCreate); // 使用 form-create 组件
+	app.use(formCreateMobile); // 使用 form-create 组件
+    app.mount('#app');
+  
+  setTimeout(()=>{
+	console.log('fApi',fApi.value)
+     //fApi.value.hidden(true, ['ignore']);
+  },2000)
+
+</script>

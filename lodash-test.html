@@ -1,0 +1,29 @@
+<script src="
+https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+"></script>
+
+<script>
+//const obj={options:null,name:'name1',remark:'remark1',obj:{title:'title1',value:'value1',age:20}}
+//const obj2={options:{op:'op1'},name:null,remark:null,obj:{title:"title2",value:null}}
+
+function mergeNotEmpty(obj){
+	
+}
+
+//const obj3= _.mergeWith(obj,obj2,(objValue,srcValue)=>{ log('    objValue srcValue',objValue,srcValue);return srcValue==null?objValue: _merge({},objValue,srcValue)})
+//const obj3= _.assignIn(obj,{})
+//log('obj3',obj3)
+
+const obj1={options:{name:'aaa'}}
+const obj2={options:{remark:'ff'}}
+
+_.merge(obj1,obj2)
+
+//Object.assign(obj1,obj2)
+
+log('obj1',obj1)
+
+function log(msg,log){
+document.write(msg+':'+JSON.stringify(log)+'<br/>')
+}
+</script>

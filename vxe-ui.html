@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.2.38/lib/style.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@4.8.0/lib/style.min.css">
+  <!-- 引入vue -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
+  <!-- 引入组件 -->
+  <script src="https://cdn.jsdelivr.net/npm/xe-utils@3.5.31/dist/xe-utils.umd.min.js"></script>
+  <!--<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.2.38/lib/index.umd.min.js"></script>-->
+  <script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.3.10/lib/index.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vxe-table@4.8.0/lib/index.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div style="max-width: 1000px;margin: 32px auto;">
+	      <vxe-upload v-model="fileList1"  mode="all" multiple show-download-button :file-types="['xx','jpg']" :limit-size="10" :limit-count="2" ></vxe-upload>
+
+      <!-- 
+	  <vxe-form :data="formData" :rules="formRules" @submit="submitEvent">
+        <vxe-form-item title="名称" field="name" span="12" :item-render="{name: 'VxeInput'}"></vxe-form-item>
+        <vxe-form-item title="年龄" field="age" span="12" :item-render="{name: 'VxeNumberInput'}"></vxe-form-item>
+        <vxe-form-item title="备注" field="remark" span="24" :item-render="{name: 'VxeTextarea'}"></vxe-form-item>
+        <vxe-form-item align="center" span="24">
+          <template #default>
+            <vxe-button type="submit" status="primary">提交</vxe-button>
+            <vxe-button type="reset">重置</vxe-button>
+          </template>
+        </vxe-form-item>
+      </vxe-form>
+	  -->
+    </div>
+  </div>
+  <script>
+    (function () {
+      var App = {
+        data() {
+          return {
+		  fileList2:null,
+		   fileList1 : [
+			  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+			  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+			],
+            formData: {
+              name: '',
+              sex: '',
+              remark: ''
+            },
+            formRules: {
+              name: [
+                { required: true, message: '请输入名称' },
+                { min: 3, max: 5, message: '长度在 3 到 5 个字符' }
+              ],
+              age: [
+                { required: true, message: '请输入年龄' }
+              ],
+              remark: [
+                { required: true, message: '请输入备注' }
+              ]
+            }
+          }
+        },
+        methods: {
+          submitEvent () {
+            VxeUI.modal.message({ content: '保存成功', status: 'success' })
+          }
+        }
+      }
+      Vue.createApp(App).use(VxeUI).use(VXETable).mount('#app')
+    })()
+  </script>
+</body>
+</html>
+

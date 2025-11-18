@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<!-- 引入 Vue 3 -->
+<script src="https://unpkg.com/vue"></script>
+
+<!-- 引入 Element Plus 样式 -->
+<link href="https://unpkg.com/element-plus/dist/index.css" rel="stylesheet" />
+<!-- 引入 Element Plus -->
+<script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+
+<!-- 引入 form-create 和 designer -->
+<!--<script src="https://unpkg.com/@form-create/element-ui@next/dist/form-create.min.js"></script>-->
+<!--<script src="https://unpkg.com/@form-create/designer@next/dist/index.umd.js"></script>
+<script src="https://unpkg.com/@form-create/designer@3.2.8/dist/index.umd.js"></script>-->
+<!--<script src="./dist_pc_index.umd.js"></script>-->
+<!--<script src="D:\test\testgit\form-create-designer-pro\dist\pc\index.umd.js"></script>-->
+
+<!-- 引入 Vant 的样式文件 -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/vant@4/lib/index.css"/>
+<!-- 引入 Vant 的 JS 文件 -->
+<script src="https://fastly.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
+
+
+<!-- vxe 引入样式 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.3.28/lib/style.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@4.9.23/lib/style.min.css">
+<!-- vxe 引入组件 -->
+<script src="https://cdn.jsdelivr.net/npm/xe-utils@3.5.32/dist/xe-utils.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.3.28/lib/index.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-table@4.9.23/lib/index.umd.min.js"></script>
+
+<!-- wangEditor引入 css -->
+<link href="https://unpkg.com/@wangeditor/editor@latest/dist/css/style.css" rel="stylesheet">
+<!-- wangEditor引入 js -->
+<script src="https://unpkg.com/@wangeditor/editor@latest/dist/index.js"></script>
+<script src="https://unpkg.com/@wangeditor/plugin-upload-attachment@1.1.0/dist/index.js"></script>
+
+
+<!--
+  引入设计器
+  dist\index.umd.js pc端用elementPlus,手机端用vant渲染,
+  2个渲染器都要  render\element-plus\form-create.umd.js,render\vant\form-create.umd.js
+-->
+
+<!--
+  引入设计器
+  dist\pc\index.umd.js pc端手机端都用elementPlus
+  只要element-plus渲染器  render\element-plus\form-create.umd.js
+-->
+
+<!--pc端渲染器-->
+<script src=".\dist\render\element-plus\form-create.umd.js"></script>
+<!--mobile端渲染器-->
+<script src=".\dist\render\vant\form-create.umd.js"></script>
+
+<!--index.[es|umd].js 完整包,包含PC端设计器+移动端自适应预览,需要安装vant和@form-create/vant-->
+<!--手机端渲染用vant,没有引入".\dist\render\vant\form-create.umd.js" 会报错, 没有引入.\dist\render\element-plus\form-create.umd.js也会报错-->
+<script src=".\dist\index.umd.js"></script>
+
+<!--pc端only 手机端渲染也用pc的elementPlus-->
+<!--<script src=".\dist\pc\index.umd.js"></script>-->
+
+<div id="app">
+    <fc-designer height="100vh" :config="config"></fc-designer>
+</div>
+<script>
+
+    const { createApp } = Vue;
+    const app = createApp({
+		data: ()=>{
+		  return {
+			config:{
+				/*appendConfigData(rule){
+					return {
+						mark: rule.mark
+					}
+				},*/
+				
+				hiddenItemConfig: {
+					//隐藏所有组件的指定配置
+					//default : ['ignore'],
+					//拖拽规则name: 隐藏的字段名
+					
+					default: ['ignore'],
+				},
+				
+				appendConfigData:['mark'],
+				baseRule:{
+				 prepend: true,
+					rule() {
+						return [
+							{
+								type: 'input',
+								field: 'mark',
+								title: '表单备注'
+							}
+						]
+					}
+				}
+			}
+		  }
+		}
+	});
+    //app.use(ElementPlus);
+	app.use(vant);
+    app.use(FcDesigner);
+    app.use(FcDesigner.formCreate);
+    app.mount('#app');
+
+
+</script>
+
